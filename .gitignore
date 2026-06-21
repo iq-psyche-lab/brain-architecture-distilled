@@ -1,0 +1,180 @@
+# =============================================================================
+# Brain Architecture Distilled — .gitignore  (Physis L1)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy / NetworkX cache ───────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.graphml          # 연결체 그래프 export
+*.gexf
+*.gpickle
+
+# ── 뇌 구조 시뮬레이션 산출물 ────────────────────────────────────────────────
+# 위계 수용장 성장, 시상-피질 루프 동역학, 기저핵 선택 회로, 그래프 분석의 직렬화 결과
+hierarchy_runs/        # 피질 위계 수용장 성장
+thalamo_cortical_runs/ # Wilson-Cowan 루프 동역학
+basal_ganglia_runs/    # 직접/간접 경로 선택
+connectome_runs/       # 구조적/기능적 연결성
+network_metrics/       # 클러스터링·경로 길이·소세계 지수
+*.sim
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: 수용장 위계 성장 · 국재화/분산 도식 · 재귀 연결 · 반구 비대칭
+# Ch2: 6층 피질 구조 · 복측/배측 경로 · 국재화 진실/신화 · DMN·살리언스
+# Ch3: 시상 핵 투사 · 시상-피질 루프 · 버스트/토닉 · 수면·마취 PCI
+# Ch4: 직접/간접 경로 · 행동 선택 · 도파민 변조 · 파킨슨/헌팅턴
+# Ch5: 소뇌 균일 회로 · 내부 모델 · 예측 오차 보정
+# Ch6: 구조적/기능적 연결체 · 소세계 σ · 허브·취약성 · 커넥톰 핑거프린팅
+# Ch7: 위계 시뮬 · Wilson-Cowan · 기저핵 선택 · 그래프 분석
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── 매개변수 sweep ───────────────────────────────────────────────────────────
+# TRN 게인 sweep · 도파민 수준 sweep · rewiring 확률 p sweep · 위계 성장률 sweep
+sweeps/
+param_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+ensemble_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 회로·유도 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── 데이터 (참조·뇌 영상 데이터 보존, 원자료는 제외) ─────────────────────────
+# 주의: 뇌 영상(fMRI·DTI)·EEG 등 식별 가능 데이터는 IRB·개인정보 정책에 따라 커밋 금지
+data/
+datasets/
+raw/
+processed/
+subjects/
+!data/.gitkeep
